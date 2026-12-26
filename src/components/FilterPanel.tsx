@@ -3,7 +3,7 @@ import {
   countConstrained, isConstrained, toggleGroup,
   type Facets, type Filters, type ListOptions, type PickFilter, type Picks,
 } from '../lib/filters'
-import { formatPoints } from '../lib/format'
+import { formatOffer, formatPoints } from '../lib/format'
 import { NightsFilter } from './NightsFilter'
 import { FilterGroup, PickGroup } from './PickGroup'
 import { Pill, type Availability } from './Pill'
@@ -44,6 +44,7 @@ export function FilterPanel({ filters, options, facets, onChange }: FilterPanelP
   return (
     <>
       {pickGroup('Earn tier', 'points', (points) => formatPoints(points === 'null' ? null : Number(points)))}
+      {pickGroup('Free cruise fare for', 'offer', formatOffer)}
       {options.nights && <NightsFilter bounds={options.nights} value={filters.nights} onChange={(nights) => onChange({ nights })} />}
       {pickGroup('Destination', 'destination')}
       {pickGroup('CocoCay', 'cocoCay')}

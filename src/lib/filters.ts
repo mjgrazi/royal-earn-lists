@@ -1,6 +1,6 @@
 import type { Offer } from './offers'
 
-export type PickFilter = 'points' | 'ship' | 'destination' | 'cocoCay' | 'roomCategory' | 'guarantee'
+export type PickFilter = 'points' | 'offer' | 'ship' | 'destination' | 'cocoCay' | 'roomCategory' | 'guarantee'
 export type FilterName = PickFilter | 'port' | 'nights' | 'search'
 export type Picks = ReadonlySet<string>
 export type NightsRange = [minimum: number, maximum: number]
@@ -17,10 +17,10 @@ export interface Filters {
 export type Facets = Record<PickFilter | 'port', Set<string>>
 
 const NONE: Picks = new Set()
-export const PICK_FILTERS: PickFilter[] = ['points', 'ship', 'destination', 'cocoCay', 'roomCategory', 'guarantee']
+export const PICK_FILTERS: PickFilter[] = ['points', 'offer', 'ship', 'destination', 'cocoCay', 'roomCategory', 'guarantee']
 
 export const NO_FILTERS: Filters = {
-  picks: { points: NONE, ship: NONE, destination: NONE, cocoCay: NONE, roomCategory: NONE, guarantee: NONE },
+  picks: { points: NONE, offer: NONE, ship: NONE, destination: NONE, cocoCay: NONE, roomCategory: NONE, guarantee: NONE },
   ports: NONE,
   excludedCountries: NONE,
   nights: null,
@@ -111,6 +111,7 @@ export const countConstrained = (filters: Filters) =>
 export function applyFilters(offers: Offer[], filters: Filters, countries: PortsByCountry): { matches: Offer[]; facets: Facets } {
   const facets: Facets = {
     points: new Set(),
+    offer: new Set(),
     ship: new Set(),
     destination: new Set(),
     cocoCay: new Set(),

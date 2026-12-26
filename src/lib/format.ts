@@ -17,6 +17,9 @@ export const formatTimestamp = (iso: string) => timestampFormat.format(new Date(
 export const formatMonth = (yymm: string) => monthFormat.format(new Date(`20${yymm.slice(0, 2)}-${yymm.slice(2)}-01`))
 export const formatPoints = (points: number | null) => (points === null ? 'Points not posted' : `${points.toLocaleString('en-US')} pts`)
 
+/** Shorten an offer to the guests it covers when it has the usual wording. */
+export const formatOffer = (offer: string) => offer.match(/^Cruise Fare For (\d+ Guests?)$/i)?.[1].toLowerCase() ?? offer
+
 /** Shorten the PDF's taxes sentence to its dollar range when it has the usual shape. */
 export function formatTaxes(taxes: string): string {
   const range = taxes.match(/^JUST PAY BETWEEN (\$[\d,.]+) AND (\$[\d,.]+) IN TAXES AND FEES$/i)

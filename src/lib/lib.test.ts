@@ -5,7 +5,7 @@ import {
   NO_FILTERS, adaptFilters, applyFilters, effectivePorts, isOnlyCountry, normalizeNights, selectCountry,
   toggleExcluded, toggleGroup, toggleOnlyCountry, togglePick, togglePort, type Filters,
 } from './filters'
-import { formatTaxes } from './format'
+import { formatOffer, formatTaxes } from './format'
 import { decodeOffers, type EncodedList, type Manifest } from './offers'
 import { listOptions } from './options'
 import { sortOffers, toCsv } from './table'
@@ -21,7 +21,7 @@ const list: EncodedList = {
     port: ['Miami, Florida', 'Galveston, Texas', 'Barcelona, Spain', 'Sydney, Australia'],
     itinerary: ['3 Night Bahamas & Perfect Day Cruise', '7 Night Spain & France Cruise', 'New Zealand Cruise'],
     room: ['Balcony - GTY', 'Balcony', 'Interior'],
-    offer: ['Cruise Fare For 2 Guests'],
+    offer: ['Cruise Fare For 2 Guests', 'Cruise Fare For 1 Guest'],
     bonus: ['$1,000 FreePlay', ''],
     obc: ['$50'],
   },
@@ -29,7 +29,7 @@ const list: EncodedList = {
     [0, '2027-02-01', 3, 0, 0, 0, 0, 0, 0, 0],
     [0, '2027-01-01', 3, 0, 0, 0, 0, 0, 0, 0],
     [0, '2027-03-01', 3, 1, 1, 0, 1, 0, 0, 0],
-    [1, '2027-04-01', 7, 0, 2, 1, 2, 0, 1, 0],
+    [1, '2027-04-01', 7, 0, 2, 1, 2, 1, 1, 0],
     [1, '2027-05-01', null, 2, 3, 2, 2, 0, 1, 0],
   ],
 }
@@ -94,6 +94,12 @@ describe('filtering', () => {
     expect(matches).toHaveLength(2)
     expect([...facets.port]).toEqual(['Barcelona, Spain', 'Sydney, Australia'])
     expect([...facets.points].sort()).toEqual(['25000', '400'])
+  })
+  it('filters by how many guests sail free', () => {
+    const { matches } = run({ picks: { ...NO_FILTERS.picks, offer: new Set(['Cruise Fare For 1 Guest']) } })
+    expect(matches.map((offer) => offer.port)).toEqual(['Barcelona, Spain'])
+    expect(options.picks.offer.map(formatOffer)).toEqual(['1 guest', '2 guests'])
+    expect(formatOffer('Something Else')).toBe('Something Else')
   })
   it('handles equal nights and leaves unknown nights out of a narrowed range', () => {
     expect(options.nights).toEqual([3, 7])
