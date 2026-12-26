@@ -1,0 +1,86 @@
+name: Refresh and publish
+
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Download and parse every PDF again
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      outcome: ${{ steps.refresh.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install --yes poppler-utils
+      - run: npm ci
+      - run: npm run test:updater
+      - name: Refresh data
+        id: refresh
+        continue-on-error: true
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 updater/refresh.py $FORCE
+      - run: npm test
+      - run: npm run build
+      - name: Commit changed data
+        run: |
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "Data is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update earn lists"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        if: vars.PAGES_ENABLED == 'true'
+        with:
+          path: dist
+
+  deploy:
+    needs: refresh
+    if: vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  report:
+    needs: [refresh, deploy]
+    if: always() && needs.refresh.outputs.outcome == 'failure'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::Some PDFs could not be refreshed. Their previous data was kept. See the Refresh data step."
+          exit 1
