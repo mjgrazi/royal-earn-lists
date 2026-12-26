@@ -45,20 +45,15 @@ export function Browser({ listId, offers, filters, onFilters }: BrowserProps) {
     setIsFilterOpen(false)
     filterButton.current?.focus()
   }
-  const goTo = (next: number) => {
-    setPage(next)
-    results.current?.querySelector('.table-scroll')?.scrollTo({ top: 0 })
-    results.current?.scrollIntoView({ block: 'start' })
-  }
 
   useEffect(() => {
-    document.body.classList.toggle('has-open-filters', isFilterOpen)
+    results.current?.querySelector('.table-scroll')?.scrollTo({ top: 0 })
+  }, [page, sort, filters])
+
+  useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && closeFilters()
     if (isFilterOpen) addEventListener('keydown', closeOnEscape)
-    return () => {
-      document.body.classList.remove('has-open-filters')
-      removeEventListener('keydown', closeOnEscape)
-    }
+    return () => removeEventListener('keydown', closeOnEscape)
   }, [isFilterOpen])
 
   const pages = [
@@ -110,11 +105,11 @@ export function Browser({ listId, offers, filters, onFilters }: BrowserProps) {
             />
             <nav className="pagination" aria-label="Pages">
               {pages.slice(0, 2).map(({ label, target, isDisabled }) => (
-                <button key={label} type="button" className="button" disabled={isDisabled} onClick={() => goTo(target)}>{label}</button>
+                <button key={label} type="button" className="button" disabled={isDisabled} onClick={() => setPage(target)}>{label}</button>
               ))}
               <span>Page {page + 1} of {pageCount}</span>
               {pages.slice(2).map(({ label, target, isDisabled }) => (
-                <button key={label} type="button" className="button" disabled={isDisabled} onClick={() => goTo(target)}>{label}</button>
+                <button key={label} type="button" className="button" disabled={isDisabled} onClick={() => setPage(target)}>{label}</button>
               ))}
             </nav>
           </>

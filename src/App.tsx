@@ -48,7 +48,7 @@ export function App() {
     <>
       <header className="masthead">
         <h1>Casino Earn Lists</h1>
-        <p>Royal Caribbean cruises you can earn with casino points on a single sailing. Pick the month and length of the cruise you earn on.</p>
+        <p>Royal Caribbean cruises you can earn with casino points on a single sailing.</p>
         {manifest && (
           <p className="timestamps">
             <span>Last updated {formatTimestamp(manifest.lastUpdated)}</span>
@@ -70,11 +70,14 @@ export function App() {
         )}
       </main>
       <footer>
-        <p>
-          Data comes from Royal Caribbean’s public PDFs. Some itinerary names are cut off in those PDFs and are shown as printed.
-          Confirm with your casino host before playing for an offer.
-        </p>
-        <p>This is an unofficial site and is not affiliated with Royal Caribbean.</p>
+        <p>Unofficial. Confirm with your casino host before playing for an offer.</p>
+        <details>
+          <summary>About this data</summary>
+          <p>
+            Data comes from Royal Caribbean’s public PDFs. Some itinerary names are cut off in those PDFs and are shown as printed.
+            This site is not affiliated with Royal Caribbean.
+          </p>
+        </details>
       </footer>
     </>
   )
