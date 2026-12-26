@@ -2,6 +2,8 @@
 
 Created by Mike Graziano
 
+**Live site:** https://mjgrazi.github.io/royal-earn-lists/
+
 A static site for browsing Royal Caribbean's public monthly casino earn lists. Unofficial and not affiliated with Royal Caribbean.
 
 ## How the refresh works
@@ -24,13 +26,9 @@ gh workflow run refresh.yml
 gh workflow run refresh.yml -f force=true
 ```
 
-## Turn publishing on
+## Publishing
 
-Publishing is off by default. The published site is visible to anyone, whatever the repository's visibility. GitHub Pages needs a public repository or a paid GitHub plan.
-
-1. Under **Settings → Pages**, set the source to **GitHub Actions**.
-2. Under **Settings → Secrets and variables → Actions → Variables**, add `PAGES_ENABLED` with the value `true`.
-3. Run the workflow.
+The site is published on GitHub Pages by the same workflow. To pause publishing, set the `PAGES_ENABLED` repository variable to `false`. The last published version stays up until you unpublish it under **Settings → Pages**.
 
 ## Work locally
 
