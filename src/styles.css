@@ -114,6 +114,7 @@ tbody tr:hover td { background: var(--wash); }
 
 footer { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.45rem var(--gutter); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
 footer details { margin: 0; }
+.tip-link { font-weight: 600; }
 footer summary { padding: 0; }
 footer details p { position: absolute; right: var(--gutter); bottom: calc(100% + 0.4rem); z-index: 5; width: min(26rem, calc(100vw - 2 * var(--gutter))); padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--surface); color: var(--ink); }
 

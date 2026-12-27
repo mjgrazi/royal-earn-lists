@@ -7,6 +7,8 @@ import { formatTimestamp } from './lib/format'
 import type { Manifest, Offer, Status } from './lib/offers'
 import { listOptions } from './lib/options'
 
+const TIP_URL = 'https://venmo.com/u/mikegraziano'
+
 const listFromAddress = () => decodeURIComponent(location.hash.slice(1))
 
 export function App() {
@@ -71,6 +73,7 @@ export function App() {
       </main>
       <footer>
         <p>Unofficial. Confirm with your casino host before playing for an offer.</p>
+        <a className="tip-link" href={TIP_URL} target="_blank" rel="noreferrer">Find this useful? Leave a tip on Venmo</a>
         <details>
           <summary>About this data</summary>
           <p>
