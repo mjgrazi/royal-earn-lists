@@ -127,7 +127,7 @@ describe('table', () => {
   it('exports one quoted line per date', () => {
     const lines = toCsv([offers[0]]).split('\r\n')
     expect(lines).toHaveLength(3)
-    expect(lines[1]).toContain('2027-01-01,3,Oasis Of The Seas,"Miami, Florida",Bahamas,Yes')
+    expect(lines[1]).toContain('2027-01-01,3,Oasis,Oasis Of The Seas,"Miami, Florida",Bahamas,Yes')
   })
   it('shortens taxes only when the wording is familiar', () => {
     expect(formatTaxes('JUST PAY BETWEEN $34.00 AND $371.18 IN TAXES AND FEES')).toBe('$34.00–$371.18')

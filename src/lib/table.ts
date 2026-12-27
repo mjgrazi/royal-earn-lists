@@ -27,6 +27,7 @@ export const COLUMNS: Column[] = [
     sortValue: ({ dates }) => dates[0],
   },
   { key: 'nights', label: 'Nights', isNumeric: true, text: ({ nights }) => String(nights ?? ''), sortValue: ({ nights }) => nights },
+  textColumn('shipClass', 'Class', ({ shipClass }) => shipClass),
   textColumn('ship', 'Ship', ({ ship }) => ship),
   textColumn('port', 'Departure port', ({ port }) => port),
   textColumn('destination', 'Destination', ({ destination }) => destination),
